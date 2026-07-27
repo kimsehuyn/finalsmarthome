@@ -10,6 +10,19 @@ _PACKAGE_BUZZER_TYPES = frozenset(("PACKAGE_ARRIVED", "PACKAGE_PICKED_UP"))
 _ALWAYS_BUZZER_TYPES = frozenset(("PACKAGE_ARRIVED", "PACKAGE_PICKED_UP", "RAIN_DETECTED", "WINDOW_CLOSED_BY_RAIN"))
 _DOOR_OPEN_STICKY = frozenset(("DOOR_OPENED", "DOOR_MANUAL_OPEN", "DOOR_OPENING_FAST"))
 _DOOR_CLOSE_CLEAR = frozenset(("DOOR_CLOSED", "DOOR_MANUAL_CLOSE", "DOOR_CLOSING_SLOW"))
+_LCD_QUICK = frozenset(
+    (
+        "PASSWORD_DIGIT",
+        "PASSWORD_INPUT_STARTED",
+        "LED_ON",
+        "LED_OFF",
+        "LED_COLOR",
+        "LED_DIM",
+        "LED_MID",
+        "LED_BRIGHT",
+        "LED_TOGGLE",
+    )
+)
 
 
 def _get_event_frame_map():
@@ -33,23 +46,33 @@ class NotificationManager:
     """이벤트 → 우선순위 알림 큐. OLED/LCD/RGB/부저에 전달."""
 
     LCD_LINES = {
-        "PASSWORD_ACCEPTED": ("ACCESS GRANTED", "WELCOME HOME"),
-        "PASSWORD_REJECTED": ("ACCESS DENIED", "TRY AGAIN"),
+        "PASSWORD_ACCEPTED": ("DOOR OPEN", "ACCESS OK"),
+        "PASSWORD_REJECTED": ("WRONG CODE", "TRY AGAIN"),
+        "PASSWORD_INPUT_STARTED": ("ENTER CODE", ""),
+        "PASSWORD_DIGIT": ("CODE: *", ""),
         "DOOR_LOCKOUT": ("LOCKED OUT", "WAIT 10 SEC"),
-        "DOOR_PAUSED_BY_MOTION": ("MOTION DETECTED", "DOOR PAUSED"),
-        "DOOR_CLOSING_RESUMED": ("DOOR CLOSING", ""),
-        "DOOR_OPENED": ("DOOR OPEN", "WELCOME"),
+        "DOOR_PAUSED_BY_MOTION": ("MOTION", "DOOR PAUSED"),
+        "DOOR_CLOSING_RESUMED": ("DOOR CLOSE", ""),
+        "DOOR_OPENED": ("DOOR OPEN", ""),
         "DOOR_MANUAL_OPEN": ("DOOR OPEN", ""),
-        "DOOR_OPENING_FAST": ("DOOR OPENING", ""),
-        "DOOR_CLOSING_SLOW": ("DOOR CLOSING", ""),
-        "DOOR_MANUAL_CLOSE": ("DOOR CLOSING", ""),
-        "DOOR_CLOSED": ("DOOR CLOSED", ""),
-        "RAIN_DETECTED": ("RAIN DETECTED", "CLOSING WINDOW"),
-        "WINDOW_CLOSED_BY_RAIN": ("RAIN DETECTED", "WINDOW CLOSED"),
+        "DOOR_OPENING_FAST": ("DOOR OPEN", ""),
+        "DOOR_CLOSING_SLOW": ("DOOR CLOSE", ""),
+        "DOOR_MANUAL_CLOSE": ("DOOR CLOSE", ""),
+        "DOOR_CLOSED": ("DOOR CLOSE", ""),
+        "RAIN_DETECTED": ("RAIN DETECTED", ""),
+        "WINDOW_CLOSED_BY_RAIN": ("WINDOW CLOSE", "RAIN"),
+        "WINDOW_CLOSING": ("WINDOW CLOSE", ""),
         "WINDOW_MANUAL_OPEN": ("WINDOW OPEN", ""),
-        "WINDOW_MANUAL_CLOSE": ("WINDOW CLOSED", ""),
-        "PACKAGE_ARRIVED": ("PACKAGE ARRIVED", "PLEASE CHECK"),
-        "PACKAGE_PICKED_UP": ("PICKED UP", "ALL CLEAR"),
+        "WINDOW_MANUAL_CLOSE": ("WINDOW CLOSE", ""),
+        "PACKAGE_ARRIVED": ("PACKAGE HERE", ""),
+        "PACKAGE_PICKED_UP": ("PACKAGE GONE", ""),
+        "LED_ON": ("LIGHT ON", ""),
+        "LED_OFF": ("LIGHT OFF", ""),
+        "LED_COLOR": ("LIGHT COLOR", ""),
+        "LED_DIM": ("LIGHT DIM", ""),
+        "LED_MID": ("LIGHT MID", ""),
+        "LED_BRIGHT": ("LIGHT BRIGHT", ""),
+        "LED_TOGGLE": ("LIGHT TOGGLE", ""),
         "DEVICE_ERROR": ("DEVICE ERROR", "CHECK LOG"),
         "DOOR_ERROR": ("DOOR ERROR", "CHECK SERVO"),
         "RAIN_SENSOR_ERROR": ("RAIN ERROR", "CHECK SENSOR"),
@@ -88,33 +111,65 @@ class NotificationManager:
     def clear_rgb_hold(self):
         """앱 LED 명령이 알림 RGB(파란/초록 hold)를 덮어쓸 때 사용."""
         self._rgb_hold = False
-        if self._rgb is not None and self._rgb.is_ok():
+        if self._rgb is not None:
             try:
                 self._rgb._off_at = None
             except Exception:
                 pass
+
+    def show_lcd(self, line1, line2=""):
+        """이벤트 큐 없이 LCD만 즉시 표시 (조명·비밀번호 입력용)."""
+        if self._lcd is None or not self._lcd.is_ok():
+            return False
+        try:
+            self._lcd.write_lines(str(line1)[:16], str(line2)[:16])
+            return True
+        except Exception:
+            return False
 
     def push_from_event(self, event):
         etype = event.get("type")
         frame_map = _get_event_frame_map() if self._oled else {}
         if etype not in frame_map and etype not in self.LCD_LINES:
             return
+        # LED_* / PASSWORD_DIGIT 는 show_lcd 경로 사용 — 알림 hold로 조명 막지 않음
+        if etype in _LCD_QUICK:
+            lcd = self.LCD_LINES.get(etype)
+            if etype == "PASSWORD_DIGIT":
+                count = int((event.get("data") or {}).get("count") or 1)
+                if count < 1:
+                    count = 1
+                if count > 4:
+                    count = 4
+                lcd = ("CODE: " + ("*" * count), "")
+            elif etype == "LED_COLOR":
+                color = str((event.get("data") or {}).get("color") or "")
+                if color and lcd:
+                    lcd = ("LIGHT COLOR", color[:16].upper())
+            if lcd:
+                self.show_lcd(lcd[0], lcd[1])
+            return
         priority = event.get("priority", config.EVENT_PRIORITY.get(etype, 0))
+        lcd = self.LCD_LINES.get(etype)
         note = {
             "type": etype,
             "priority": priority,
             "frame": frame_map.get(etype),
-            "lcd": self.LCD_LINES.get(etype),
+            "lcd": lcd,
             "timestamp": event.get("timestamp"),
         }
+        now = event.get("timestamp") or time.ticks_ms()
         if self._active and priority > self._active["priority"]:
             self._pending.insert(0, self._active)
-            self._activate(note, event.get("timestamp") or time.ticks_ms())
+            self._activate(note, now)
             return
         self._pending.append(note)
         self._pending.sort(key=lambda n: -n["priority"])
 
     def _should_override_led(self, etype):
+        # 사용자가 조명을 켠 상태면 알림 RGB가 덮어쓰지 않음
+        if self._store.get_path("devices", "led_on"):
+            return False
         return (
             etype in _RGB_HOLD_TYPES
             or etype in _RAIN_NOTIFY_TYPES
@@ -166,8 +221,8 @@ class NotificationManager:
             self._lcd.write_lines(note["lcd"][0], note["lcd"][1])
 
         if self._rgb and self._rgb.is_ok():
-            led_on = self._store.get_path("devices", "led_on")
-            if self._should_override_led(etype) or not led_on:
+            # 앱 조명 ON이면 알림이 RGB를 건드리지 않음 (연결 끊김처럼 보이는 원인)
+            if not self._store.get_path("devices", "led_on"):
                 self._apply_rgb(etype, now_ms)
 
         if self._buzzer and self._buzzer.is_ok():
@@ -211,10 +266,7 @@ class NotificationManager:
             self._buzzer.play_pattern([(200, 150), (0, 80), (200, 150)], now_ms)
         elif etype in _RAIN_NOTIFY_TYPES:
             self._buzzer.beep(800, 50, now_ms=now_ms)
-        elif etype == "PACKAGE_ARRIVED":
-            self._buzzer.play_pattern([(523, 80), (659, 80), (784, 120)], now_ms)
-        elif etype == "PACKAGE_PICKED_UP":
-            self._buzzer.beep(880, 100, now_ms=now_ms)
+        # PACKAGE_* 부저는 package_detector 직접 재생 (notify OOM 대비, 중복 방지)
 
     def _restore_rgb(self):
         self._rgb_hold = False
@@ -222,8 +274,16 @@ class NotificationManager:
             return
         if self._store.get_path("devices", "led_on"):
             self._store.set_path("devices", "led_restore_pending", True)
-            self._rgb._off_at = None
+            try:
+                self._rgb._off_at = None
+            except Exception:
+                pass
         else:
+            try:
+                if hasattr(self._rgb, "release_user"):
+                    self._rgb.release_user()
+            except Exception:
+                pass
             self._rgb.off()
 
     def update(self, now_ms):
@@ -233,9 +293,12 @@ class NotificationManager:
             return
 
         if self._rgb_hold and self._rgb and self._rgb.is_ok():
-            r, g, b = self._rgb_hold_color
-            self._rgb.set_color(r, g, b)
-            self._rgb._off_at = None
+            if not self._store.get_path("devices", "led_on"):
+                r, g, b = self._rgb_hold_color
+                self._rgb.set_color(r, g, b)
+                self._rgb._off_at = None
+            else:
+                self._rgb_hold = False
 
         if time.ticks_diff(now_ms, self._active_until) >= 0:
             self._active = None

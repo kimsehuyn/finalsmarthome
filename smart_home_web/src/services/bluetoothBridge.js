@@ -165,15 +165,17 @@ export async function sendBleCommand(command, data = {}, { timeoutMs = 2500 } = 
   }
   // Compact JSON keeps first chunk meaningful; still chunked for MTU safety
   const payload = JSON.stringify({ command, data }) + '\n'
+  const waitMs = String(command).startsWith('LED_') ? Math.max(timeoutMs, 4000) : timeoutMs
 
-  const waitReply = new Promise((resolve) => {
+    const waitReply = new Promise((resolve) => {
     const timer = setTimeout(() => {
       off()
       resolve(null)
-    }, timeoutMs)
+    }, waitMs)
     const off = onBleStatus((obj) => {
       if (!obj || typeof obj !== 'object') return
-      if (obj.c === command || obj.command === command || obj.ok != null) {
+      // 명령 응답만 매칭 (이벤트 푸시 ok:1 로 오인하지 않음)
+      if (obj.c === command || obj.command === command) {
         clearTimeout(timer)
         off()
         resolve(obj)

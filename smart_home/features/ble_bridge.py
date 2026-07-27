@@ -191,13 +191,26 @@ class BleBridge:
         data_out = result.get("data")
         if isinstance(data_out, dict) and data_out:
             reply["d"] = data_out
-        # compact device snapshot for UI sync
-        try:
-            snap = self._compact_snapshot()
-            if snap:
-                reply["s"] = snap
-        except Exception:
-            pass
+        # LED는 짧은 응답 우선 (스냅샷 json이 BLE 타임아웃 유발)
+        cmd_u = str(command).upper()
+        if not cmd_u.startswith("LED_"):
+            try:
+                snap = self._compact_snapshot()
+                if snap:
+                    reply["s"] = snap
+            except Exception:
+                pass
+        else:
+            # 조명 UI 동기화용 최소 필드만
+            try:
+                d = self._store.get_path("devices") or {}
+                reply["s"] = {
+                    "led_on": d.get("led_on"),
+                    "led_color": d.get("led_color"),
+                    "led_level": d.get("led_level"),
+                }
+            except Exception:
+                pass
         self._send_json(reply)
 
     def _compact_snapshot(self):

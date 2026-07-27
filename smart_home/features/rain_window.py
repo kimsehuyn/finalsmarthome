@@ -24,12 +24,14 @@ class RainWindow:
         state_store,
         logger=None,
         cfg=None,
+        lcd=None,
     ):
         self._sensor = rain_sensor
         self._servo = servo
         self._eq = event_queue
         self._store = state_store
         self._logger = logger
+        self._lcd = lcd
         self._cfg = cfg or config.RAIN_WINDOW
         self._state = "DRY"
         self._checking_since = None
@@ -109,6 +111,25 @@ class RainWindow:
                 "priority": self._prio(event_type),
             }
         )
+        self._lcd_for_event(event_type)
+
+    def _lcd_for_event(self, event_type):
+        if self._lcd is None or not self._lcd.is_ok():
+            return
+        msg = {
+            "RAIN_DETECTED": ("RAIN DETECTED", ""),
+            "WINDOW_CLOSED_BY_RAIN": ("WINDOW CLOSE", "RAIN"),
+            "WINDOW_CLOSING": ("WINDOW CLOSE", ""),
+            "WINDOW_MANUAL_OPEN": ("WINDOW OPEN", ""),
+            "WINDOW_MANUAL_CLOSE": ("WINDOW CLOSE", ""),
+            "RAIN_CLEARED": ("RAIN CLEARED", ""),
+        }.get(event_type)
+        if not msg:
+            return
+        try:
+            self._lcd.write_lines(msg[0], msg[1])
+        except Exception:
+            pass
 
     def _set_state(self, new_state, now_ms):
         if self._state == new_state:

@@ -17,7 +17,7 @@ FEATURES = {
 
 SYSTEM = {
     "loop_sleep_ms": 3,
-    "event_queue_max": 24,
+    "event_queue_max": 40,
     "gc_interval_ms": 30000,
     "status_log_interval_ms": 5000,
 }
@@ -43,13 +43,13 @@ DOOR = {
     "open_duration_ms": 4000,
     "max_failures": 3,
     "lockout_ms": 10000,
-    "touch_debounce_ms": 600,
+    "touch_debounce_ms": 280,
     "touch_active_high": True,
     "touch_pull_down": True,
-    "touch_cooldown_ms": 900,
+    "touch_cooldown_ms": 280,
     "touch_boot_ignore_ms": 2000,
-    "touch_release_ms": 200,
-    "touch_global_cooldown_ms": 350,
+    "touch_release_ms": 80,
+    "touch_global_cooldown_ms": 120,
     # 닫힘/열림 각도 — 메커니즘 stall 시 test_05b로 실측 후 조정 (예: 10, 80)
     "door_closed_angle": 0,
     "door_open_angle": 90,
@@ -119,6 +119,8 @@ OLED = {
 LIGHT = {
     "default_color": "warm",
     "default_level": 70,
+    # 키트 RGB가 안 켜지면 True/False 바꿔 보세요 (공통양극=False)
+    "active_high": True,
     "colors": {
         "warm": (1.0, 0.75, 0.25),
         "white": (1.0, 1.0, 1.0),
@@ -167,9 +169,19 @@ EVENT_PRIORITY = {
     "PACKAGE_PICKED_UP": 30,
     "WINDOW_MANUAL_OPEN": 25,
     "WINDOW_MANUAL_CLOSE": 25,
+    "WINDOW_CLOSING": 25,
     "DOOR_CLOSING_SLOW": 25,
     "DOOR_MANUAL_CLOSE": 25,
     "DOOR_CLOSING_RESUMED": 25,
     "DOOR_CLOSED": 20,
+    "PASSWORD_INPUT_STARTED": 15,
+    "PASSWORD_DIGIT": 15,
+    "LED_ON": 8,
+    "LED_OFF": 8,
+    "LED_COLOR": 8,
+    "LED_DIM": 8,
+    "LED_MID": 8,
+    "LED_BRIGHT": 8,
+    "LED_TOGGLE": 8,
     "SYSTEM_READY": 10,
 }

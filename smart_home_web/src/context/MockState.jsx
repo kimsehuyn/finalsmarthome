@@ -371,6 +371,8 @@ export function MockStateProvider({ children }) {
               } else if (cmd === 'DOOR_CLOSE' || cmd === 'DOOR_LOCK') {
                 patch({ door: 'LOCKED' })
                 showToast(`문 닫기 · ${cmd}`)
+              } else if (String(cmd).startsWith('LED_')) {
+                showToast(`조명 OK · ${cmd}`)
               } else if (cmd === 'PACKAGE_CALIBRATE') {
                 const cm = reply?.d?.baseline_cm
                 showToast(
@@ -398,11 +400,20 @@ export function MockStateProvider({ children }) {
               const msgStr = String(msg)
               if (msgStr.includes('Unknown command')) {
                 showToast('BLE 실패 · Unknown command — config/main 재업로드')
-              } else if (msgStr.includes('unavailable')) {
+              } else if (
+                msgStr.includes('boot OOM') ||
+                msgStr.includes('door unavailable') ||
+                msgStr.includes('package unavailable')
+              ) {
                 showToast('BLE 실패 · 부팅 OOM — main.py 재업로드 후 USB 재연결')
+              } else if (msgStr.includes('RGB unavailable')) {
+                showToast('조명 RGB 오류 — drivers/rgb_led.py 재업로드 후 USB 재연결')
               } else {
                 showToast(`BLE 실패 · ${msg}`)
               }
+            } else if (reply == null && String(cmd).startsWith('LED_')) {
+              // 로컬 UI는 이미 반영 — 하드웨어는 켜졌을 가능성 높음
+              showToast('조명 명령 전송됨')
             } else if (reply?.s || reply?.d) {
               patch(snapshotToPatch(reply.s, reply.d))
             }

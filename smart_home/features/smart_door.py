@@ -26,6 +26,7 @@ class SmartDoor:
         state_store,
         logger=None,
         cfg=None,
+        lcd=None,
     ):
         self._servo = servo
         self._touchpad = touchpad
@@ -33,6 +34,7 @@ class SmartDoor:
         self._eq = event_queue
         self._store = state_store
         self._logger = logger
+        self._lcd = lcd
         self._cfg = cfg or config.DOOR
         self._password = list(self._cfg["password"])
         self._buffer = []
@@ -122,6 +124,30 @@ class SmartDoor:
                 "priority": self._prio(event_type),
             }
         )
+        self._lcd_for_event(event_type)
+
+    def _lcd_for_event(self, event_type):
+        if self._lcd is None or not self._lcd.is_ok():
+            return
+        msg = {
+            "DOOR_OPENED": ("DOOR OPEN", ""),
+            "DOOR_MANUAL_OPEN": ("DOOR OPEN", ""),
+            "DOOR_OPENING_FAST": ("DOOR OPEN", ""),
+            "DOOR_CLOSED": ("DOOR CLOSE", ""),
+            "DOOR_MANUAL_CLOSE": ("DOOR CLOSE", ""),
+            "DOOR_CLOSING_SLOW": ("DOOR CLOSE", ""),
+            "DOOR_CLOSING_RESUMED": ("DOOR CLOSE", ""),
+            "PASSWORD_ACCEPTED": ("DOOR OPEN", "ACCESS OK"),
+            "PASSWORD_REJECTED": ("WRONG CODE", "TRY AGAIN"),
+            "PASSWORD_INPUT_STARTED": ("ENTER CODE", ""),
+            "DOOR_LOCKOUT": ("LOCKED OUT", "WAIT"),
+        }.get(event_type)
+        if not msg:
+            return
+        try:
+            self._lcd.write_lines(msg[0], msg[1])
+        except Exception:
+            pass
 
     def _set_state(self, new_state, now_ms):
         if self._state == new_state:
@@ -211,24 +237,44 @@ class SmartDoor:
     def _handle_input(self, now_ms):
         if self._touchpad is None:
             return
+        # 자릿수 먼저 모두 수집 — LCD I2C 중에 터치 유실 방지
+        got = False
         while self._touchpad.has_digit():
             digit = self._touchpad.pop_digit()
             self._push("TOUCH_INPUT", now_ms, {"digit": digit})
+            got = True
             if self._state == "LOCKED":
                 self._buffer = [digit]
                 self._input_started = now_ms
-                self._push("PASSWORD_INPUT_STARTED", now_ms)
                 self._set_state("INPUT", now_ms)
             elif self._state == "INPUT":
                 self._buffer.append(digit)
                 if len(self._buffer) >= len(self._password):
+                    self._show_code_lcd()
                     self._check_password(now_ms)
+                    got = False
+                    break
+        if got and self._state == "INPUT":
+            self._show_code_lcd()
 
         if self._state == "INPUT" and self._input_started is not None:
             if time.ticks_diff(now_ms, self._input_started) >= self._cfg["input_timeout_ms"]:
                 self._buffer = []
                 self._push("PASSWORD_INPUT_TIMEOUT", now_ms)
                 self._set_state("LOCKED", now_ms)
+
+    def _show_code_lcd(self):
+        if self._lcd is None or not self._lcd.is_ok():
+            return
+        n = len(self._buffer)
+        if n < 1:
+            n = 1
+        if n > 4:
+            n = 4
+        try:
+            self._lcd.write_lines("ENTER CODE", "CODE: " + ("*" * n))
+        except Exception:
+            pass
 
     def _check_password(self, now_ms):
         self._set_state("CHECKING", now_ms)

@@ -93,7 +93,61 @@ def main():
         except Exception as exc:
             logger.error("BLE", exc)
 
-    # 문/택배 모듈은 드라이버·알림보다 여유 있을 때 미리 적재 (후반 OOM 방지)
+    # --- 조명 먼저 (문/택배 preimport·드라이버보다 앞서 LED_* 등록 — OOM 시 Unknown command 방지) ---
+    rgb = None
+    light_controller = None
+    gc.collect()
+    if config.FEATURES.get("rgb_led"):
+        try:
+            from drivers.rgb_led import RgbLed
+
+            rgb = RgbLed(
+                pins.PIN_RGB_R,
+                pins.PIN_RGB_G,
+                pins.PIN_RGB_B,
+                active_high=config.LIGHT.get("active_high", True),
+                logger=logger,
+            )
+            logger.info(
+                "RGB",
+                "ok=%s err=%s mem_free=%s"
+                % (rgb.is_ok(), rgb.get_last_error(), gc.mem_free()),
+            )
+            state_store.update_health("rgb_led", rgb.is_ok(), rgb.get_error_count())
+        except Exception as exc:
+            logger.error("RGB", exc)
+
+    if config.FEATURES.get("light_controller") and rgb is not None:
+        try:
+            gc.collect()
+            from features.light_controller import LightController
+
+            light_controller = LightController(
+                rgb,
+                state_store,
+                logger=logger,
+                notification_manager=None,
+                lcd=None,
+            )
+            command_manager.register("LED_ON", light_controller.on)
+            command_manager.register("LED_OFF", light_controller.off)
+            command_manager.register("LED_TOGGLE", light_controller.toggle)
+            command_manager.register("LED_DIM", light_controller.dim)
+            command_manager.register("LED_MID", light_controller.mid)
+            command_manager.register("LED_BRIGHT", light_controller.bright)
+            command_manager.register("LED_COLOR", light_controller.set_color)
+            command_manager.register("LED_SCHEDULE_ON", light_controller.schedule_on)
+            command_manager.register("LED_SCHEDULE_OFF", light_controller.schedule_off)
+            command_manager.register("LED_TIMER", light_controller.timer)
+            logger.info(
+                "LIGHT",
+                "LED_* registered mem_free=%s" % gc.mem_free(),
+            )
+        except Exception as exc:
+            logger.error("LIGHT", exc)
+            light_controller = None
+
+    # 문/택배 모듈은 조명 등록 후 미리 적재 (후반 OOM 완화)
     # 빗물 우선: 문 성공 후 빗물 OOM 회귀 방지
     SmartDoorCls = None
     PackageDetectorCls = None
@@ -155,8 +209,7 @@ def main():
         except Exception as exc:
             logger.error("PACKAGE", "preimport %s" % exc)
 
-    # --- 드라이버 (오류 격리) ---
-    rgb = None
+    # --- 드라이버 (오류 격리) — OLED 포함, RGB/조명은 위에서 이미 등록 ---
     buzzer = None
     lcd = None
     oled = None
@@ -166,15 +219,6 @@ def main():
     pir = None
     rain_sensor = None
     ultrasonic = None
-
-    if config.FEATURES.get("rgb_led"):
-        try:
-            from drivers.rgb_led import RgbLed
-
-            rgb = RgbLed(pins.PIN_RGB_R, pins.PIN_RGB_G, pins.PIN_RGB_B, logger=logger)
-            state_store.update_health("rgb_led", rgb.is_ok(), rgb.get_error_count())
-        except Exception as exc:
-            logger.error("RGB", exc)
 
     if config.FEATURES.get("buzzer"):
         try:
@@ -199,6 +243,8 @@ def main():
             state_store.update_health("lcd", lcd.is_ok(), lcd.get_error_count())
             if lcd.is_ok():
                 lcd.write_lines("SMART HOME", "BOOTING...")
+            if light_controller is not None:
+                light_controller._lcd = lcd
         except Exception as exc:
             logger.error("LCD", exc)
 
@@ -338,16 +384,53 @@ def main():
 
     gc.collect()
 
-    # --- 빗물 → 문 → 택배 먼저 (알림/조명보다 앞서 생성 — OOM 완화, 빗물 우선) ---
+    # --- 알림 (조명은 BLE 직후 이미 LED_* 등록됨) ---
     smart_door = None
     rain_window = None
     window_controller = None
     package_detector = None
-    light_controller = None
     alarm_controller = None
     notification_manager = None
     display_manager = None
 
+    try:
+
+        def _make_notify():
+            from features.notification_manager import NotificationManager
+            from features.display_manager import DisplayManager
+
+            nm = NotificationManager(
+                event_queue,
+                state_store,
+                oled=oled,
+                lcd=lcd,
+                rgb=rgb,
+                buzzer=buzzer,
+                logger=logger,
+            )
+            dm = DisplayManager(oled, state_store, nm, logger=logger)
+            return nm, dm
+
+        notification_manager, display_manager = _gc_retry("NOTIFY", _make_notify, logger)
+        if light_controller is not None:
+            light_controller._notify = notification_manager
+        logger.info("NOTIFY", "ready mem_free=%s" % gc.mem_free())
+    except Exception as exc:
+        logger.error("NOTIFY", exc)
+        notification_manager = None
+        display_manager = None
+
+    if config.FEATURES.get("alarm_controller") and buzzer is not None:
+        try:
+            from features.alarm_controller import AlarmController
+
+            alarm_controller = AlarmController(buzzer, state_store, logger=logger)
+        except Exception as exc:
+            logger.error("ALARM", exc)
+
+    gc.collect()
+
+    # --- 빗물 → 문 → 택배 ---
     if config.FEATURES.get("rain_window"):
         try:
             if RainWindowCls is None:
@@ -355,7 +438,12 @@ def main():
 
             def _make_rain():
                 return RainWindowCls(
-                    rain_sensor, window_servo, event_queue, state_store, logger=logger
+                    rain_sensor,
+                    window_servo,
+                    event_queue,
+                    state_store,
+                    logger=logger,
+                    lcd=lcd,
                 )
 
             rain_window = _gc_retry("RAIN", _make_rain, logger)
@@ -371,7 +459,13 @@ def main():
 
             def _make_door():
                 return SmartDoorCls(
-                    door_servo, touchpad, pir, event_queue, state_store, logger=logger
+                    door_servo,
+                    touchpad,
+                    pir,
+                    event_queue,
+                    state_store,
+                    logger=logger,
+                    lcd=lcd,
                 )
 
             smart_door = _gc_retry("DOOR", _make_door, logger)
@@ -420,7 +514,12 @@ def main():
 
             def _make_pkg():
                 return PackageDetectorCls(
-                    ultrasonic, event_queue, state_store, logger=logger
+                    ultrasonic,
+                    event_queue,
+                    state_store,
+                    logger=logger,
+                    lcd=lcd,
+                    buzzer=buzzer,
                 )
 
             package_detector = _gc_retry("PACKAGE", _make_pkg, logger)
@@ -434,62 +533,6 @@ def main():
             package_detector = None
     else:
         logger.info("PACKAGE", "FEATURE package_detector=False")
-
-    gc.collect()
-
-    # --- 알림·조명 (문/택배 생성 이후 — LED_* 는 여기서 등록) ---
-    try:
-
-        def _make_notify():
-            from features.notification_manager import NotificationManager
-            from features.display_manager import DisplayManager
-
-            nm = NotificationManager(
-                event_queue,
-                state_store,
-                oled=oled,
-                lcd=lcd,
-                rgb=rgb,
-                buzzer=buzzer,
-                logger=logger,
-            )
-            dm = DisplayManager(oled, state_store, nm, logger=logger)
-            return nm, dm
-
-        notification_manager, display_manager = _gc_retry("NOTIFY", _make_notify, logger)
-    except Exception as exc:
-        logger.error("NOTIFY", exc)
-        notification_manager = None
-        display_manager = None
-
-    if config.FEATURES.get("light_controller") and rgb is not None:
-        try:
-            from features.light_controller import LightController
-
-            light_controller = LightController(
-                rgb, state_store, logger=logger, notification_manager=notification_manager
-            )
-            command_manager.register("LED_ON", light_controller.on)
-            command_manager.register("LED_OFF", light_controller.off)
-            command_manager.register("LED_TOGGLE", light_controller.toggle)
-            command_manager.register("LED_DIM", light_controller.dim)
-            command_manager.register("LED_MID", light_controller.mid)
-            command_manager.register("LED_BRIGHT", light_controller.bright)
-            command_manager.register("LED_COLOR", light_controller.set_color)
-            command_manager.register("LED_SCHEDULE_ON", light_controller.schedule_on)
-            command_manager.register("LED_SCHEDULE_OFF", light_controller.schedule_off)
-            command_manager.register("LED_TIMER", light_controller.timer)
-            logger.info("LIGHT", "LED_* registered")
-        except Exception as exc:
-            logger.error("LIGHT", exc)
-
-    if config.FEATURES.get("alarm_controller") and buzzer is not None:
-        try:
-            from features.alarm_controller import AlarmController
-
-            alarm_controller = AlarmController(buzzer, state_store, logger=logger)
-        except Exception as exc:
-            logger.error("ALARM", exc)
 
     # --- 명령 ---
     def _get_status(_data):

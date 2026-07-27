@@ -25,11 +25,15 @@ class PackageDetector:
         state_store,
         logger=None,
         cfg=None,
+        lcd=None,
+        buzzer=None,
     ):
         self._us = ultrasonic
         self._eq = event_queue
         self._store = state_store
         self._logger = logger
+        self._lcd = lcd
+        self._buzzer = buzzer
         self._cfg = cfg or config.PACKAGE
         self._state = "UNCALIBRATED"
         self._baseline = None
@@ -54,6 +58,36 @@ class PackageDetector:
                 "priority": self._prio(event_type),
             }
         )
+        if event_type == "PACKAGE_ARRIVED":
+            self._alert_arrived(now_ms)
+        elif event_type == "PACKAGE_PICKED_UP":
+            self._alert_picked(now_ms)
+
+    def _alert_arrived(self, now_ms):
+        if self._lcd is not None and self._lcd.is_ok():
+            try:
+                self._lcd.write_lines("PACKAGE HERE", "")
+            except Exception:
+                pass
+        if self._buzzer is not None and self._buzzer.is_ok():
+            try:
+                self._buzzer.play_pattern(
+                    [(880, 70), (0, 40), (880, 70), (0, 40), (1175, 100)], now_ms
+                )
+            except Exception:
+                pass
+
+    def _alert_picked(self, now_ms):
+        if self._lcd is not None and self._lcd.is_ok():
+            try:
+                self._lcd.write_lines("PACKAGE GONE", "")
+            except Exception:
+                pass
+        if self._buzzer is not None and self._buzzer.is_ok():
+            try:
+                self._buzzer.beep(880, 100, now_ms=now_ms)
+            except Exception:
+                pass
 
     def _set_state(self, new_state, now_ms):
         if self._state == new_state:
