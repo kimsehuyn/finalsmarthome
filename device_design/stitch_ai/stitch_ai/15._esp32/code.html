@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+
+<html class="light" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+        .glitch-effect {
+            animation: glitch 0.3s cubic-bezier(.25,.46,.45,.94) both infinite;
+            animation-play-state: paused;
+        }
+        .glitch-effect:hover {
+            animation-play-state: running;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .pixel-border {
+            image-rendering: pixelated;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#1a237e",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#454652",
+                        "surface": "#f8f9fa",
+                        "primary": "#000666",
+                        "on-surface": "#191c1d",
+                        "surface-tint": "#4c56af",
+                        "primary-fixed-dim": "#bdc2ff",
+                        "on-background": "#191c1d",
+                        "surface-container-low": "#f3f4f5",
+                        "surface-variant": "#e1e3e4",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#85f6e5",
+                        "tertiary-container": "#360094",
+                        "primary-fixed": "#e0e0ff",
+                        "on-primary-fixed-variant": "#343d96",
+                        "tertiary-fixed-dim": "#cdbdff",
+                        "on-tertiary-container": "#a084ff",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#000767",
+                        "tertiary": "#1f005d",
+                        "surface-bright": "#f8f9fa",
+                        "secondary": "#006a60",
+                        "background": "#f8f9fa",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#4f00d0",
+                        "surface-container-high": "#e7e8e9",
+                        "surface-container-highest": "#e1e3e4",
+                        "tertiary-fixed": "#e8deff",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-container": "#8690ee",
+                        "inverse-on-surface": "#f0f1f2",
+                        "inverse-primary": "#bdc2ff",
+                        "on-secondary-container": "#007166",
+                        "on-tertiary-fixed": "#20005f",
+                        "surface-container": "#edeeef",
+                        "outline": "#767683",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#85f6e5",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#00201c",
+                        "surface-dim": "#d9dadb",
+                        "secondary-fixed-dim": "#67d9c9",
+                        "outline-variant": "#c6c5d4",
+                        "on-secondary-fixed-variant": "#005048",
+                        "inverse-surface": "#2e3132"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "section-gap": "24px",
+                        "card-padding": "20px",
+                        "margin-tablet": "32px",
+                        "margin-mobile": "16px",
+                        "inline-gap": "12px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Plus Jakarta Sans"],
+                        "button-text": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "label-pixel": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "button-text": ["16px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "headline-md": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "label-pixel": ["12px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-32">
+<!-- TopAppBar -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile h-16 bg-surface/85 backdrop-blur-xl shadow-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary scale-95 active:scale-90 transition-transform duration-200">home</span>
+<span class="text-headline-md font-headline-md font-bold text-primary">ESP32 연결 안 됨</span>
+<div class="w-2.5 h-2.5 rounded-full bg-error animate-pulse ml-1"></div>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:opacity-80 transition-opacity scale-95 active:scale-90 duration-200">notifications</button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="pt-24 px-margin-mobile max-w-md mx-auto">
+<!-- Error State Hero -->
+<section class="flex flex-col items-center text-center mb-section-gap">
+<div class="relative w-64 h-64 mb-6 flex items-center justify-center">
+<!-- Background decorative glow -->
+<div class="absolute inset-0 bg-error/5 rounded-full blur-3xl"></div>
+<!-- Glitched AI Character -->
+<div class="glitch-effect">
+<img alt="AI Character Error State" class="w-48 h-auto object-contain drop-shadow-2xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2f5MOHjQubtT56uycf8riunTxb6m0ZvksPug_unNQj915DXp-8QFMxDa8zA84C2m3v1_IUnKPxd6_YhWXKEJ9rEi1DyHocyNeDLRKCnR4dO7KvEXSp_LvJsa03schLNHUIXU1oI5XkOTRbuE_-Q4poFuqGDzsSiaxZ0EA8lgYKxbAWJClxi38ikadmmSD4dsbRazKepNSz0WSwKuWxAWOcr8VjiBlucEVL97mar1lwkegJNFCROICizHr6PhmZ0mY72A"/>
+</div>
+<!-- Error Badge -->
+<div class="absolute top-4 right-4 bg-error text-white px-3 py-1 rounded-full text-label-pixel font-label-pixel shadow-lg flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">error</span>
+                    OFFLINE
+                </div>
+</div>
+<h2 class="text-headline-lg-mobile font-headline-lg-mobile text-on-surface mb-2 px-4">
+                스마트홈 기기와 연결할 수 없어요
+            </h2>
+<p class="text-body-lg font-body-lg text-on-surface-variant mb-8 px-6">
+                전원과 Wi-Fi 연결을 확인해 주세요. <br/>기기가 오프라인 상태이거나 네트워크 범위 밖에 있습니다.
+            </p>
+<div class="flex flex-col w-full gap-3">
+<button class="min-h-[48px] w-full bg-secondary text-white rounded-xl font-button-text text-button-text shadow-md hover:opacity-90 active:scale-[0.98] transition-all">
+                    다시 연결
+                </button>
+<button class="min-h-[48px] w-full border-[1.5px] border-primary text-primary rounded-xl font-button-text text-button-text hover:bg-primary/5 active:scale-[0.98] transition-all">
+                    연결 설정
+                </button>
+</div>
+</section>
+<!-- Disabled Device Grid -->
+<section class="mt-12 opacity-50 grayscale pointer-events-none">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-headline-md font-headline-md">내 기기</h3>
+<span class="text-label-pixel font-label-pixel text-outline">상태 확인 불가</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest p-card-padding rounded-xl shadow-sm border border-outline-variant/30 flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-outline">lightbulb</span>
+<div class="w-8 h-4 bg-outline-variant rounded-full"></div>
+</div>
+<div>
+<p class="font-bold text-on-surface">거실 조명</p>
+<p class="text-label-pixel font-label-pixel text-outline">연결 없음</p>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest p-card-padding rounded-xl shadow-sm border border-outline-variant/30 flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-outline">stream_apps</span>
+<div class="w-8 h-4 bg-outline-variant rounded-full"></div>
+</div>
+<div>
+<p class="font-bold text-on-surface">에어컨</p>
+<p class="text-label-pixel font-label-pixel text-outline">연결 없음</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-end px-2 pb-2 h-20 bg-surface/85 backdrop-blur-xl rounded-t-xl shadow-[0_-4px_12px_rgba(26,35,126,0.1)]">
+<!-- Home -->
+<div class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:text-secondary transition-colors cursor-pointer">
+<span class="material-symbols-outlined">home</span>
+<span class="text-label-pixel font-label-pixel">Home</span>
+</div>
+<!-- Devices -->
+<div class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:text-secondary transition-colors cursor-pointer">
+<span class="material-symbols-outlined">devices</span>
+<span class="text-label-pixel font-label-pixel">Devices</span>
+</div>
+<!-- AI (Active/Special Center Tab) -->
+<div class="bg-primary-container shadow-lg rounded-full w-16 h-16 -mt-6 flex items-center justify-center border-4 border-surface transition-all scale-110 active:scale-95 group">
+<span class="material-symbols-outlined text-secondary text-[32px] group-hover:animate-bounce" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<div class="absolute -bottom-6 text-label-pixel font-label-pixel text-secondary font-bold">AI</div>
+</div>
+<!-- History -->
+<div class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:text-secondary transition-colors cursor-pointer">
+<span class="material-symbols-outlined">history</span>
+<span class="text-label-pixel font-label-pixel">History</span>
+</div>
+<!-- Settings -->
+<div class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:text-secondary transition-colors cursor-pointer">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-label-pixel font-label-pixel">Settings</span>
+</div>
+</nav>
+<!-- Micro-interaction for connection dot -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const btn = document.querySelector('button');
+            btn.addEventListener('click', () => {
+                btn.innerHTML = '<span class="material-symbols-outlined animate-spin mr-2">refresh</span>연결 중...';
+                btn.disabled = true;
+                setTimeout(() => {
+                    btn.innerHTML = '다시 연결';
+                    btn.disabled = false;
+                }, 2000);
+            });
+        });
+    </script>
+</body></html>

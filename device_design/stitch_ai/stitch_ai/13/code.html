@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+
+<html class="light" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>우리지집 AI - 활동 기록</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#ffffff",
+                    "primary-container": "#1a237e",
+                    "on-error": "#ffffff",
+                    "on-surface-variant": "#454652",
+                    "surface": "#f8f9fa",
+                    "primary": "#000666",
+                    "on-surface": "#191c1d",
+                    "surface-tint": "#4c56af",
+                    "primary-fixed-dim": "#bdc2ff",
+                    "on-background": "#191c1d",
+                    "surface-container-low": "#f3f4f5",
+                    "surface-variant": "#e1e3e4",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed": "#85f6e5",
+                    "tertiary-container": "#360094",
+                    "primary-fixed": "#e0e0ff",
+                    "on-primary-fixed-variant": "#343d96",
+                    "tertiary-fixed-dim": "#cdbdff",
+                    "on-tertiary-container": "#a084ff",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed": "#000767",
+                    "tertiary": "#1f005d",
+                    "surface-bright": "#f8f9fa",
+                    "secondary": "#006a60",
+                    "background": "#f8f9fa",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#4f00d0",
+                    "surface-container-high": "#e7e8e9",
+                    "surface-container-highest": "#e1e3e4",
+                    "tertiary-fixed": "#e8deff",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-container": "#8690ee",
+                    "inverse-on-surface": "#f0f1f2",
+                    "inverse-primary": "#bdc2ff",
+                    "on-secondary-container": "#007166",
+                    "on-tertiary-fixed": "#20005f",
+                    "surface-container": "#edeeef",
+                    "outline": "#767683",
+                    "on-secondary": "#ffffff",
+                    "secondary-container": "#85f6e5",
+                    "error": "#ba1a1a",
+                    "on-secondary-fixed": "#00201c",
+                    "surface-dim": "#d9dadb",
+                    "secondary-fixed-dim": "#67d9c9",
+                    "outline-variant": "#c6c5d4",
+                    "on-secondary-fixed-variant": "#005048",
+                    "inverse-surface": "#2e3132"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "section-gap": "24px",
+                    "card-padding": "20px",
+                    "margin-tablet": "32px",
+                    "margin-mobile": "16px",
+                    "inline-gap": "12px"
+            },
+            "fontFamily": {
+                    "body-md": ["Plus Jakarta Sans"],
+                    "button-text": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "label-pixel": ["JetBrains Mono"]
+            },
+            "fontSize": {
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "button-text": ["16px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "headline-md": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "label-pixel": ["12px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #f8f9fa;
+            color: #191c1d;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .glass-header {
+            background: rgba(248, 249, 250, 0.85);
+            backdrop-filter: blur(20px);
+        }
+        .timeline-connector::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 40px;
+            bottom: -20px;
+            width: 2px;
+            background: linear-gradient(to bottom, #e1e3e4, transparent);
+        }
+        .timeline-item:last-child .timeline-connector::before {
+            display: none;
+        }
+        .pixel-text {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #c6c5d4;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-24">
+<!-- Top App Bar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-4 h-16 glass-header shadow-sm">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">home</span>
+<h1 class="text-headline-md font-headline-md font-bold text-primary">우리지집 AI</h1>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<button class="material-symbols-outlined text-on-surface-variant hover:opacity-80 transition-opacity active:scale-90 duration-200">notifications</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="pt-20 px-4 max-w-2xl mx-auto">
+<!-- Animated Background Decor -->
+<div class="fixed inset-0 pointer-events-none opacity-40 z-[-1]">
+
+</div>
+<!-- Section Title -->
+<section class="mb-6 mt-4">
+<h2 class="text-headline-lg-mobile font-headline-lg-mobile text-primary-container">활동 기록</h2>
+<p class="text-body-md font-body-md text-on-surface-variant">우리 집의 모든 변화를 한눈에 확인하세요.</p>
+</section>
+<!-- Filters (Scrollable) -->
+<div class="flex gap-2 overflow-x-auto pb-4 mb-6 no-scrollbar custom-scrollbar">
+<button class="px-5 py-2 rounded-full bg-primary-container text-on-primary-fixed font-button-text text-button-text whitespace-nowrap shadow-md">전체</button>
+<button class="px-5 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-button-text text-button-text whitespace-nowrap hover:bg-surface-variant transition-colors">자동문</button>
+<button class="px-5 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-button-text text-button-text whitespace-nowrap hover:bg-surface-variant transition-colors">창문</button>
+<button class="px-5 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-button-text text-button-text whitespace-nowrap hover:bg-surface-variant transition-colors">택배</button>
+<button class="px-5 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-button-text text-button-text whitespace-nowrap hover:bg-surface-variant transition-colors">AI</button>
+<button class="px-5 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-button-text text-button-text whitespace-nowrap hover:bg-surface-variant transition-colors">생활</button>
+</div>
+<!-- Timeline List -->
+<div class="space-y-6 relative">
+<!-- Item 1: Success -->
+<div class="timeline-item timeline-connector relative flex gap-4">
+<div class="z-10 bg-white p-2 rounded-full shadow-sm border border-outline-variant h-fit">
+<span class="material-symbols-outlined text-primary text-xl">key</span>
+</div>
+<div class="flex-1 bg-white rounded-xl p-card-padding shadow-[0_4px_12px_rgba(26,35,126,0.06)] border border-surface-variant active:scale-[0.98] transition-transform">
+<div class="flex justify-between items-start mb-2">
+<span class="text-label-pixel font-label-pixel text-on-surface-variant opacity-70">3:12 PM</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-secondary-container text-on-secondary-container">SUCCESS</span>
+</div>
+<h3 class="font-bold text-primary mb-1">Password Auth Success</h3>
+<div class="flex items-center gap-2 text-body-md font-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">sensor_door</span>
+<span>Auto Door</span>
+<span class="mx-1">•</span>
+<span class="text-xs italic">Manual</span>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="timeline-item timeline-connector relative flex gap-4">
+<div class="z-10 bg-white p-2 rounded-full shadow-sm border border-outline-variant h-fit">
+<span class="material-symbols-outlined text-secondary text-xl">door_open</span>
+</div>
+<div class="flex-1 bg-white rounded-xl p-card-padding shadow-[0_4px_12px_rgba(26,35,126,0.06)] border border-surface-variant active:scale-[0.98] transition-transform">
+<div class="flex justify-between items-start mb-2">
+<span class="text-label-pixel font-label-pixel text-on-surface-variant opacity-70">3:12 PM</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-secondary-container text-on-secondary-container">SUCCESS</span>
+</div>
+<h3 class="font-bold text-primary mb-1">Door Opened</h3>
+<div class="flex items-center gap-2 text-body-md font-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">auto_mode</span>
+<span>Auto</span>
+</div>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="timeline-item timeline-connector relative flex gap-4">
+<div class="z-10 bg-white p-2 rounded-full shadow-sm border border-outline-variant h-fit">
+<span class="material-symbols-outlined text-on-surface-variant text-xl">door_front</span>
+</div>
+<div class="flex-1 bg-white rounded-xl p-card-padding shadow-[0_4px_12px_rgba(26,35,126,0.06)] border border-surface-variant active:scale-[0.98] transition-transform">
+<div class="flex justify-between items-start mb-2">
+<span class="text-label-pixel font-label-pixel text-on-surface-variant opacity-70">3:13 PM</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-secondary-container text-on-secondary-container">SUCCESS</span>
+</div>
+<h3 class="font-bold text-primary mb-1">Door Closed</h3>
+<div class="flex items-center gap-2 text-body-md font-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">auto_mode</span>
+<span>Auto</span>
+</div>
+</div>
+</div>
+<!-- Item 4: AI Context -->
+<div class="timeline-item timeline-connector relative flex gap-4">
+<div class="z-10 bg-primary-container p-2 rounded-full shadow-lg h-fit">
+<span class="material-symbols-outlined text-white text-xl" style="font-variation-settings: 'FILL' 1;">package_2</span>
+</div>
+<div class="flex-1 bg-gradient-to-br from-primary-container to-tertiary-container rounded-xl p-card-padding shadow-lg text-white active:scale-[0.98] transition-transform relative overflow-hidden">
+<div class="absolute top-[-20%] right-[-10%] opacity-10">
+<span class="material-symbols-outlined text-[100px]">smart_toy</span>
+</div>
+<div class="flex justify-between items-start mb-2 relative z-10">
+<span class="text-label-pixel font-label-pixel text-primary-fixed-dim">2:35 PM</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-secondary text-white">DETECTED</span>
+</div>
+<h3 class="font-bold text-secondary-fixed mb-1 relative z-10">Parcel Detected</h3>
+<p class="text-body-md font-body-md text-white/90 relative z-10">현관 앞에 택배가 도착했습니다. AI가 보관 상태를 확인 중입니다.</p>
+</div>
+</div>
+<!-- Item 5 -->
+<div class="timeline-item timeline-connector relative flex gap-4">
+<div class="z-10 bg-white p-2 rounded-full shadow-sm border border-outline-variant h-fit">
+<span class="material-symbols-outlined text-blue-500 text-xl">cloudy_snowing</span>
+</div>
+<div class="flex-1 bg-white rounded-xl p-card-padding shadow-[0_4px_12px_rgba(26,35,126,0.06)] border border-surface-variant active:scale-[0.98] transition-transform">
+<div class="flex justify-between items-start mb-2">
+<span class="text-label-pixel font-label-pixel text-on-surface-variant opacity-70">1:42 PM</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-secondary-container text-on-secondary-container">SUCCESS</span>
+</div>
+<h3 class="font-bold text-primary mb-1">Rain Detected</h3>
+<p class="text-body-md font-body-md text-on-surface-variant mb-2">Auto Window closed to prevent rain entering.</p>
+<div class="flex items-center gap-2 text-xs text-secondary font-bold">
+<span class="material-symbols-outlined text-xs">check_circle</span>
+<span>Safety Action Executed</span>
+</div>
+</div>
+</div>
+<!-- Item 6: AI Pixel Interaction -->
+<div class="timeline-item relative flex gap-4 pb-12">
+<div class="z-10 bg-white p-2 rounded-full shadow-sm border border-outline-variant h-fit">
+<span class="material-symbols-outlined text-primary text-xl">keyboard_voice</span>
+</div>
+<div class="flex-1 bg-surface-container-low rounded-xl p-card-padding border border-dashed border-primary-container/30 active:scale-[0.98] transition-transform">
+<div class="flex justify-between items-start mb-2">
+<span class="text-label-pixel font-label-pixel text-on-surface-variant opacity-70">10:20 AM</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-primary text-white">AI</span>
+</div>
+<h3 class="font-bold text-primary mb-2">AI Voice Command Executed</h3>
+<div class="bg-white p-3 rounded-lg flex items-center gap-4">
+<div class="w-10 h-10 bg-primary-container rounded flex items-center justify-center shrink-0">
+<span class="text-secondary font-label-pixel text-lg leading-none">(=^･ω･^=)</span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant italic">"거실 조명 모두 꺼줘"</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-end px-2 pb-2 h-20 bg-surface/85 backdrop-blur-xl dark:bg-inverse-surface/85 rounded-t-xl shadow-[0_-4px_12px_rgba(26,35,126,0.1)]">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant opacity-70 hover:text-secondary transition-colors group" href="#">
+<span class="material-symbols-outlined group-active:scale-90 transition-transform">home</span>
+<span class="text-label-pixel font-label-pixel">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant opacity-70 hover:text-secondary transition-colors group" href="#">
+<span class="material-symbols-outlined group-active:scale-90 transition-transform">devices</span>
+<span class="text-label-pixel font-label-pixel">Devices</span>
+</a>
+<div class="bg-primary-container shadow-lg rounded-full w-16 h-16 -mt-6 flex items-center justify-center border-4 border-surface dark:border-inverse-surface transition-all active:scale-90 cursor-pointer">
+<span class="material-symbols-outlined text-white text-3xl" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim font-bold scale-110 group" href="#">
+<span class="material-symbols-outlined group-active:scale-90 transition-transform" style="font-variation-settings: 'FILL' 1;">history</span>
+<span class="text-label-pixel font-label-pixel">History</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant opacity-70 hover:text-secondary transition-colors group" href="#">
+<span class="material-symbols-outlined group-active:scale-90 transition-transform">settings</span>
+<span class="text-label-pixel font-label-pixel">Settings</span>
+</a>
+</nav>
+<!-- Interaction Script -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const filterButtons = document.querySelectorAll('button[class*="rounded-full"]');
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterButtons.forEach(b => {
+                        b.classList.remove('bg-primary-container', 'text-on-primary-fixed', 'shadow-md');
+                        b.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+                    });
+                    btn.classList.add('bg-primary-container', 'text-on-primary-fixed', 'shadow-md');
+                    btn.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+                });
+            });
+        });
+    </script>
+</body></html>

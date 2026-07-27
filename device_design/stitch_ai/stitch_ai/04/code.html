@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+
+<html class="light" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>우리집 AI - 전체 기기</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#ffffff",
+                    "primary-container": "#1a237e",
+                    "on-error": "#ffffff",
+                    "on-surface-variant": "#454652",
+                    "surface": "#f8f9fa",
+                    "primary": "#000666",
+                    "on-surface": "#191c1d",
+                    "surface-tint": "#4c56af",
+                    "primary-fixed-dim": "#bdc2ff",
+                    "on-background": "#191c1d",
+                    "surface-container-low": "#f3f4f5",
+                    "surface-variant": "#e1e3e4",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed": "#85f6e5",
+                    "tertiary-container": "#360094",
+                    "primary-fixed": "#e0e0ff",
+                    "on-primary-fixed-variant": "#343d96",
+                    "tertiary-fixed-dim": "#cdbdff",
+                    "on-tertiary-container": "#a084ff",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed": "#000767",
+                    "tertiary": "#1f005d",
+                    "surface-bright": "#f8f9fa",
+                    "secondary": "#006a60",
+                    "background": "#f8f9fa",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#4f00d0",
+                    "surface-container-high": "#e7e8e9",
+                    "surface-container-highest": "#e1e3e4",
+                    "tertiary-fixed": "#e8deff",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-container": "#8690ee",
+                    "inverse-on-surface": "#f0f1f2",
+                    "inverse-primary": "#bdc2ff",
+                    "on-secondary-container": "#007166",
+                    "on-tertiary-fixed": "#20005f",
+                    "surface-container": "#edeeef",
+                    "outline": "#767683",
+                    "on-secondary": "#ffffff",
+                    "secondary-container": "#85f6e5",
+                    "error": "#ba1a1a",
+                    "on-secondary-fixed": "#00201c",
+                    "surface-dim": "#d9dadb",
+                    "secondary-fixed-dim": "#67d9c9",
+                    "outline-variant": "#c6c5d4",
+                    "on-secondary-fixed-variant": "#005048",
+                    "inverse-surface": "#2e3132"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "section-gap": "24px",
+                    "card-padding": "20px",
+                    "margin-tablet": "32px",
+                    "margin-mobile": "16px",
+                    "inline-gap": "12px"
+            },
+            "fontFamily": {
+                    "body-md": ["Plus Jakarta Sans"],
+                    "button-text": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "label-pixel": ["JetBrains Mono"]
+            },
+            "fontSize": {
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "button-text": ["16px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "headline-md": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "label-pixel": ["12px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .pixel-assistant {
+            image-rendering: pixelated;
+        }
+        .scroll-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scroll-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-background min-h-screen pb-32">
+<!-- Top App Bar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile h-16 bg-surface/85 backdrop-blur-xl shadow-sm">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="home">home</span>
+<h1 class="text-headline-md font-headline-md font-bold text-primary">우리집 AI</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span class="text-label-pixel font-label-pixel text-on-surface-variant">Connected</span>
+</div>
+<button class="material-symbols-outlined text-primary hover:opacity-80 transition-opacity" data-icon="notifications">notifications</button>
+</div>
+</header>
+<main class="pt-20 px-margin-mobile">
+<!-- Header & Search -->
+<section class="mb-section-gap">
+<h2 class="text-headline-lg font-headline-lg text-on-surface mb-4">전체 기기</h2>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface-container-low rounded-xl border-none focus:ring-2 focus:ring-secondary transition-all text-body-md" placeholder="기기 검색..." type="text"/>
+</div>
+</section>
+<!-- Filter Tabs -->
+<section class="mb-6 overflow-x-auto scroll-hide">
+<div class="flex gap-2 min-w-max">
+<button class="px-5 py-2 rounded-full bg-primary-container text-white text-button-text transition-all shadow-md">전체</button>
+<button class="px-5 py-2 rounded-full bg-surface-container-highest text-on-surface-variant text-button-text hover:bg-surface-variant transition-all">출입</button>
+<button class="px-5 py-2 rounded-full bg-surface-container-highest text-on-surface-variant text-button-text hover:bg-surface-variant transition-all">창문</button>
+<button class="px-5 py-2 rounded-full bg-surface-container-highest text-on-surface-variant text-button-text hover:bg-surface-variant transition-all">센서</button>
+<button class="px-5 py-2 rounded-full bg-surface-container-highest text-on-surface-variant text-button-text hover:bg-surface-variant transition-all">생활</button>
+</div>
+</section>
+<!-- Device Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+<!-- OLED AI Assistant -->
+<div class="col-span-1 md:col-span-2 p-card-padding rounded-3xl bg-gradient-to-br from-primary-container to-[#0d1245] text-white flex items-center justify-between shadow-lg transform hover:scale-[1.01] transition-all cursor-pointer">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 mb-1">
+<span class="px-2 py-0.5 rounded bg-secondary-container/20 text-secondary-fixed text-[10px] font-bold tracking-wider uppercase">Online</span>
+<h3 class="text-headline-md font-headline-md">OLED AI 비서</h3>
+</div>
+<p class="text-on-primary-container text-body-md opacity-90">"현재 기본 표정입니다. 무엇을 도와드릴까요?"</p>
+</div>
+<div class="w-20 h-20 bg-black/40 rounded-2xl flex items-center justify-center border border-white/10 relative overflow-hidden group">
+
+<div class="text-4xl pixel-assistant animate-pulse relative z-10">(=^･ω･^=)</div>
+</div>
+</div>
+<!-- Door Card -->
+<div class="p-card-padding rounded-3xl glass-card border border-white/20 shadow-sm flex flex-col justify-between hover:shadow-md transition-all group">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-2xl bg-primary-fixed/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container" data-icon="sensor_door">sensor_door</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors" data-icon="chevron_right">chevron_right</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5 mb-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="text-label-pixel text-on-surface-variant">Online</span>
+</div>
+<h3 class="font-headline-md text-on-surface">자동문</h3>
+<span class="text-body-md font-semibold text-primary">닫힘</span>
+</div>
+</div>
+<!-- Window Card -->
+<div class="p-card-padding rounded-3xl glass-card border border-white/20 shadow-sm flex flex-col justify-between hover:shadow-md transition-all group">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-2xl bg-secondary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="window">window</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors" data-icon="chevron_right">chevron_right</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5 mb-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="text-label-pixel text-on-surface-variant">Online</span>
+</div>
+<h3 class="font-headline-md text-on-surface">자동창문</h3>
+<span class="text-body-md font-semibold text-secondary">열림</span>
+</div>
+</div>
+<!-- Parcel Card -->
+<div class="p-card-padding rounded-3xl glass-card border border-white/20 shadow-sm flex flex-col justify-between hover:shadow-md transition-all group">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-2xl bg-tertiary-fixed/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary" data-icon="package_2">package_2</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors" data-icon="chevron_right">chevron_right</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5 mb-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="text-label-pixel text-on-surface-variant">Online</span>
+</div>
+<h3 class="font-headline-md text-on-surface">택배 감지</h3>
+<span class="text-body-md font-semibold text-on-surface-variant">없음</span>
+</div>
+</div>
+<!-- Light Card -->
+<div class="p-card-padding rounded-3xl glass-card border border-white/20 shadow-sm flex flex-col justify-between hover:shadow-md transition-all group">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-2xl bg-surface-variant flex items-center justify-center group-data-[active=true]:bg-secondary-container transition-colors" id="light-icon-box">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="lightbulb">lightbulb</span>
+</div>
+<div class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" id="light-toggle" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+</div>
+</div>
+<div>
+<div class="flex items-center gap-1.5 mb-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="text-label-pixel text-on-surface-variant">Online</span>
+</div>
+<h3 class="font-headline-md text-on-surface">거실 조명</h3>
+<span class="text-body-md font-semibold text-on-surface-variant" id="light-status">꺼짐</span>
+</div>
+</div>
+<!-- Fan Card -->
+<div class="p-card-padding rounded-3xl glass-card border border-white/20 shadow-sm flex flex-col justify-between hover:shadow-md transition-all group">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-2xl bg-surface-variant flex items-center justify-center group-data-[active=true]:bg-secondary-container transition-colors" id="fan-icon-box">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="air">air</span>
+</div>
+<div class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" id="fan-toggle" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+</div>
+</div>
+<div>
+<div class="flex items-center gap-1.5 mb-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="text-label-pixel text-on-surface-variant">Online</span>
+</div>
+<h3 class="font-headline-md text-on-surface">환풍기</h3>
+<span class="text-body-md font-semibold text-on-surface-variant" id="fan-status">꺼짐</span>
+</div>
+</div>
+<!-- Temperature Sensor Card -->
+<div class="p-card-padding rounded-3xl glass-card border border-white/20 shadow-sm flex flex-col justify-between hover:shadow-md transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-2xl bg-primary-fixed/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="thermostat">thermostat</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined text-outline text-sm" data-icon="refresh">refresh</span>
+</div>
+</div>
+<div>
+<div class="flex items-center gap-1.5 mb-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="text-label-pixel text-on-surface-variant">Online</span>
+</div>
+<h3 class="font-headline-md text-on-surface">온습도 센서</h3>
+<div class="flex gap-2">
+<span class="text-body-md font-bold text-primary">24°C</span>
+<span class="text-body-md font-bold text-secondary">56%</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-end px-2 pb-2 h-20 bg-surface/85 backdrop-blur-xl shadow-[0_-4px_12px_rgba(26,35,126,0.1)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:text-secondary transition-colors pb-4" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-label-pixel font-label-pixel">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary font-bold scale-110 pb-4" href="#">
+<span class="material-symbols-outlined" data-icon="devices">devices</span>
+<span class="text-label-pixel font-label-pixel">Devices</span>
+</a>
+<div class="flex flex-col items-center justify-center -mb-2">
+<button class="bg-primary-container shadow-lg rounded-full w-16 h-16 mb-4 flex items-center justify-center border-4 border-surface transition-all active:scale-90">
+<span class="material-symbols-outlined text-white text-3xl pixel-assistant" data-icon="smart_toy">smart_toy</span>
+</button>
+<span class="text-label-pixel font-label-pixel text-primary-container font-bold mb-3">AI</span>
+</div>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:text-secondary transition-colors pb-4" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="text-label-pixel font-label-pixel">History</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:text-secondary transition-colors pb-4" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-label-pixel font-label-pixel">Settings</span>
+</a>
+</nav>
+<script>
+        // Micro-interactions for toggles
+        const lightToggle = document.getElementById('light-toggle');
+        const lightStatus = document.getElementById('light-status');
+        const lightBox = document.getElementById('light-icon-box');
+
+        lightToggle.addEventListener('change', (e) => {
+            if (e.target.checked) {
+                lightStatus.textContent = '켜짐';
+                lightStatus.classList.replace('text-on-surface-variant', 'text-secondary');
+                lightBox.classList.replace('bg-surface-variant', 'bg-secondary-container');
+                lightBox.querySelector('span').classList.replace('text-on-surface-variant', 'text-secondary');
+            } else {
+                lightStatus.textContent = '꺼짐';
+                lightStatus.classList.replace('text-secondary', 'text-on-surface-variant');
+                lightBox.classList.replace('bg-secondary-container', 'bg-surface-variant');
+                lightBox.querySelector('span').classList.replace('text-secondary', 'text-on-surface-variant');
+            }
+        });
+
+        const fanToggle = document.getElementById('fan-toggle');
+        const fanStatus = document.getElementById('fan-status');
+        const fanBox = document.getElementById('fan-icon-box');
+
+        fanToggle.addEventListener('change', (e) => {
+            if (e.target.checked) {
+                fanStatus.textContent = '켜짐';
+                fanStatus.classList.replace('text-on-surface-variant', 'text-secondary');
+                fanBox.classList.replace('bg-surface-variant', 'bg-secondary-container');
+                fanBox.querySelector('span').classList.replace('text-on-surface-variant', 'text-secondary');
+                fanBox.querySelector('span').classList.add('animate-spin');
+                fanBox.querySelector('span').style.animationDuration = '2s';
+            } else {
+                fanStatus.textContent = '꺼짐';
+                fanStatus.classList.replace('text-secondary', 'text-on-surface-variant');
+                fanBox.classList.replace('bg-secondary-container', 'bg-surface-variant');
+                fanBox.querySelector('span').classList.replace('text-secondary', 'text-on-surface-variant');
+                fanBox.querySelector('span').classList.remove('animate-spin');
+            }
+        });
+
+        // Filter tab interactions
+        const filterButtons = document.querySelectorAll('section:nth-of-type(2) button');
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-primary-container', 'text-white', 'shadow-md');
+                    b.classList.add('bg-surface-container-highest', 'text-on-surface-variant');
+                });
+                btn.classList.add('bg-primary-container', 'text-white', 'shadow-md');
+                btn.classList.remove('bg-surface-container-highest', 'text-on-surface-variant');
+            });
+        });
+    </script>
+</body></html>

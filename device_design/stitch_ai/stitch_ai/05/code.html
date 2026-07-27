@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<title>자동문 상세 화면 - 우리집 AI</title>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#1a237e",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#454652",
+                        "surface": "#f8f9fa",
+                        "primary": "#000666",
+                        "on-surface": "#191c1d",
+                        "surface-tint": "#4c56af",
+                        "primary-fixed-dim": "#bdc2ff",
+                        "on-background": "#191c1d",
+                        "surface-container-low": "#f3f4f5",
+                        "surface-variant": "#e1e3e4",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#85f6e5",
+                        "tertiary-container": "#360094",
+                        "primary-fixed": "#e0e0ff",
+                        "on-primary-fixed-variant": "#343d96",
+                        "tertiary-fixed-dim": "#cdbdff",
+                        "on-tertiary-container": "#a084ff",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#000767",
+                        "tertiary": "#1f005d",
+                        "surface-bright": "#f8f9fa",
+                        "secondary": "#006a60",
+                        "background": "#f8f9fa",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#4f00d0",
+                        "surface-container-high": "#e7e8e9",
+                        "surface-container-highest": "#e1e3e4",
+                        "tertiary-fixed": "#e8deff",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-container": "#8690ee",
+                        "inverse-on-surface": "#f0f1f2",
+                        "inverse-primary": "#bdc2ff",
+                        "on-secondary-container": "#007166",
+                        "on-tertiary-fixed": "#20005f",
+                        "surface-container": "#edeeef",
+                        "outline": "#767683",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#85f6e5",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#00201c",
+                        "surface-dim": "#d9dadb",
+                        "secondary-fixed-dim": "#67d9c9",
+                        "outline-variant": "#c6c5d4",
+                        "on-secondary-fixed-variant": "#005048",
+                        "inverse-surface": "#2e3132"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "section-gap": "24px",
+                        "card-padding": "20px",
+                        "margin-tablet": "32px",
+                        "margin-mobile": "16px",
+                        "inline-gap": "12px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Plus Jakarta Sans"],
+                        "button-text": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "label-pixel": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "button-text": ["16px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "headline-md": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "label-pixel": ["12px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8f9fa; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+        .glass-panel { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+        
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            100% { transform: scale(1.3); opacity: 0; }
+        }
+        .animate-pulse-ring { animation: pulse-ring 2s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite; }
+
+        .hold-progress {
+            transition: stroke-dashoffset 2s linear;
+            stroke-dasharray: 283;
+            stroke-dashoffset: 283;
+        }
+        .holding .hold-progress { stroke-dashoffset: 0; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen pb-32">
+<!-- Top App Bar (Suppressing global nav shell since it's a detail page) -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile h-16 bg-surface/85 backdrop-blur-xl transition-all">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant transition-colors active:scale-90" onclick="window.history.back()">
+<span class="material-symbols-outlined text-on-surface">arrow_back</span>
+</button>
+<div class="flex flex-col items-center">
+<h1 class="font-headline-md text-headline-md text-primary font-bold">자동문</h1>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="text-label-pixel font-label-pixel text-secondary">Online</span>
+</div>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">settings</span>
+</button>
+</header>
+<main class="pt-24 px-margin-mobile max-w-md mx-auto space-y-section-gap">
+<!-- Center Illustration Area -->
+<section class="relative flex flex-col items-center py-8">
+<div class="relative w-64 h-64 flex items-center justify-center mb-6">
+<!-- Outer Decorative Rings -->
+<div class="absolute inset-0 rounded-full border border-primary/10 scale-125"></div>
+<div class="absolute inset-0 rounded-full border border-primary/5 scale-150"></div>
+<!-- Main Door Illustration Container -->
+<div class="w-48 h-64 bg-surface-container-low rounded-xl relative overflow-hidden shadow-sm flex items-center justify-center group">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A hyper-realistic 3D render of a modern minimalist smart door made of brushed steel and frosted glass. The setting is a clean, contemporary entryway with soft ambient teal lighting. The door is closed, and a subtle glowing blue LED lock indicator is visible. High-end architectural photography style." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCWyskRpOnJ0Fs3j7lkLItMHToJT6XhEQ6GQpm5YshHVy_Bm_HUXD-BWiQ4ZpaYgkP6aMjPZ3UdW-kHWyukKUwm1IMroZEE1xqCm5gUeiDph6fJw60Km7PzLlUTdvNWbQo9EK0CHJfOhwL7Lear1yxLb_j0-BeFaHrYMMupdbUQVWdMZ9A2-yRwB7dIv5vCP9TYlMbjbhxzzSwjMGt6ujsdw4JisPyEtM5OmIBETladDlrtTaRdSkZc4w')"></div>
+<div class="absolute inset-0 bg-black/5 flex items-center justify-center">
+<span class="material-symbols-outlined text-6xl text-white/90 drop-shadow-md">lock</span>
+</div>
+</div>
+</div>
+<div class="text-center">
+<h2 class="text-headline-lg font-headline-lg text-primary mb-1">닫힘</h2>
+<p class="text-body-md font-body-md text-on-surface-variant">안전하게 잠겨 있습니다</p>
+</div>
+</section>
+<!-- Main Control: Long Press Circular Button -->
+<section class="flex flex-col items-center gap-6">
+<div class="relative w-48 h-48 flex items-center justify-center">
+<!-- Pulse Background -->
+<div class="absolute inset-0 bg-primary/5 rounded-full animate-pulse-ring"></div>
+<!-- SVG Progress Ring -->
+<svg class="absolute inset-0 w-full h-full -rotate-90 pointer-events-none" viewbox="0 0 100 100">
+<circle class="text-surface-variant" cx="50" cy="50" fill="transparent" r="45" stroke="currentColor" stroke-width="4"></circle>
+<circle class="text-secondary hold-progress" cx="50" cy="50" fill="transparent" id="holdCircle" r="45" stroke="currentColor" stroke-width="4"></circle>
+</svg>
+<!-- Trigger Button -->
+<button class="w-36 h-36 bg-primary text-on-primary rounded-full shadow-lg flex flex-col items-center justify-center gap-2 active:scale-95 transition-all z-10" id="openButton">
+<span class="material-symbols-outlined text-4xl">lock_open</span>
+<span class="font-button-text text-button-text">문 열기</span>
+</button>
+</div>
+<p class="text-label-pixel font-label-pixel text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-base">touch_app</span>
+                2초간 길게 눌러 열기
+            </p>
+<button class="w-full py-4 border-2 border-primary/20 text-primary font-button-text rounded-xl active:bg-primary/5 transition-colors">
+                문 닫기
+            </button>
+</section>
+<!-- Settings Section -->
+<section class="space-y-4">
+<h3 class="text-body-lg font-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined">tune</span>
+                장치 설정
+            </h3>
+<div class="bg-surface-container-lowest rounded-2xl p-card-padding shadow-sm space-y-6">
+<!-- Slider: Open Duration -->
+<div class="space-y-3">
+<div class="flex justify-between items-center">
+<label class="text-body-md font-body-md font-semibold text-on-surface">열림 유지 시간</label>
+<span class="text-label-pixel font-label-pixel text-secondary px-2 py-1 bg-secondary-container rounded-lg">5초</span>
+</div>
+<input class="w-full h-2 bg-surface-variant rounded-lg appearance-none cursor-pointer accent-secondary" max="30" min="3" type="range" value="5"/>
+</div>
+<!-- Slider: Auto Close Timer -->
+<div class="space-y-3">
+<div class="flex justify-between items-center">
+<label class="text-body-md font-body-md font-semibold text-on-surface">자동 닫힘 대기</label>
+<span class="text-label-pixel font-label-pixel text-secondary px-2 py-1 bg-secondary-container rounded-lg">10초</span>
+</div>
+<input class="w-full h-2 bg-surface-variant rounded-lg appearance-none cursor-pointer accent-secondary" max="60" min="0" type="range" value="10"/>
+</div>
+<div class="h-px bg-surface-variant/50"></div>
+<!-- Toggle: Notifications -->
+<div class="flex justify-between items-center">
+<div>
+<p class="text-body-md font-body-md font-semibold text-on-surface">인증 성공/실패 알림</p>
+<p class="text-label-pixel font-label-pixel text-on-surface-variant">출입 기록 시 실시간 푸시</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</div>
+</div>
+</section>
+<!-- Recent Logs Section -->
+<section class="space-y-4">
+<div class="flex justify-between items-center">
+<h3 class="text-body-lg font-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined">history</span>
+                    최근 기록
+                </h3>
+<button class="text-label-pixel font-label-pixel text-primary font-bold">전체보기</button>
+</div>
+<div class="space-y-3">
+<!-- Log Item: Success -->
+<div class="flex items-center gap-4 bg-surface-container-lowest p-card-padding rounded-xl shadow-sm border-l-4 border-secondary">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+<div class="flex-1">
+<p class="text-body-md font-body-md font-semibold">인증 성공</p>
+<p class="text-label-pixel font-label-pixel text-on-surface-variant">사용자: 김스마트</p>
+</div>
+<span class="text-label-pixel font-label-pixel text-on-surface-variant">오후 3:12</span>
+</div>
+<!-- Log Item: Fail -->
+<div class="flex items-center gap-4 bg-surface-container-lowest p-card-padding rounded-xl shadow-sm border-l-4 border-error">
+<div class="w-10 h-10 rounded-full bg-error-container flex items-center justify-center text-on-error-container">
+<span class="material-symbols-outlined">error</span>
+</div>
+<div class="flex-1">
+<p class="text-body-md font-body-md font-semibold text-error">인증 실패</p>
+<p class="text-label-pixel font-label-pixel text-on-surface-variant">알 수 없는 장치 시도</p>
+</div>
+<span class="text-label-pixel font-label-pixel text-on-surface-variant">오후 2:48</span>
+</div>
+<!-- Log Item: Status Change -->
+<div class="flex items-center gap-4 bg-surface-container-lowest p-card-padding rounded-xl shadow-sm">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">lock</span>
+</div>
+<div class="flex-1">
+<p class="text-body-md font-body-md font-semibold">닫힘</p>
+<p class="text-label-pixel font-label-pixel text-on-surface-variant">자동 잠금 활성화</p>
+</div>
+<span class="text-label-pixel font-label-pixel text-on-surface-variant">오후 1:20</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Success Toast (Hidden by default) -->
+<div class="fixed bottom-24 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-6 py-3 rounded-full shadow-2xl opacity-0 translate-y-4 transition-all duration-300 z-[100] flex items-center gap-3" id="toast">
+<span class="material-symbols-outlined text-secondary">verified</span>
+<span class="text-body-md font-body-md">문이 성공적으로 열렸습니다.</span>
+</div>
+<script>
+        const openButton = document.getElementById('openButton');
+        const holdProgress = document.querySelector('.hold-progress');
+        const container = openButton.parentElement;
+        const toast = document.getElementById('toast');
+        let holdTimer;
+        let isHolding = false;
+
+        function startHold() {
+            if(isHolding) return;
+            isHolding = true;
+            container.classList.add('holding');
+            
+            holdTimer = setTimeout(() => {
+                triggerOpen();
+                endHold();
+            }, 2000); // 2 seconds for long press
+        }
+
+        function endHold() {
+            isHolding = false;
+            container.classList.remove('holding');
+            clearTimeout(holdTimer);
+        }
+
+        function triggerOpen() {
+            // Haptic/Visual Feedback
+            openButton.classList.add('scale-90');
+            setTimeout(() => openButton.classList.remove('scale-90'), 200);
+
+            // Show Toast
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', '-translate-y-0');
+            
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+                toast.classList.remove('opacity-100', '-translate-y-0');
+            }, 3000);
+        }
+
+        // Mouse Events
+        openButton.addEventListener('mousedown', startHold);
+        window.addEventListener('mouseup', endHold);
+
+        // Touch Events
+        openButton.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            startHold();
+        });
+        window.addEventListener('touchend', endHold);
+        window.addEventListener('touchcancel', endHold);
+
+        // UI Detail: Update sliders labels in real-time
+        document.querySelectorAll('input[type="range"]').forEach(slider => {
+            slider.addEventListener('input', (e) => {
+                const label = e.target.parentElement.querySelector('.text-label-pixel');
+                if(label) label.textContent = `${e.target.value}초`;
+            });
+        });
+    </script>
+</body></html>

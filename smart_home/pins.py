@@ -1,0 +1,28 @@
+# pins.py — 핀 번호는 이 파일에만 정의한다.
+
+PIN_TOUCH_1 = 17
+PIN_TOUCH_2 = 5
+PIN_TOUCH_3 = 18
+PIN_TOUCH_4 = 19
+
+PIN_DOOR_SERVO = 16  # 기존 4에서 이동 (창문 GPIO13과 분리)
+PIN_WINDOW_SERVO = 13  # 조립도 D13 유지
+
+PIN_DOOR_PIR = 34
+PIN_RAIN_SENSOR = 35
+
+PIN_ULTRASONIC_TRIG = 32
+PIN_ULTRASONIC_ECHO = 33
+
+PIN_BUZZER = 23
+
+PIN_RGB_R = 25
+PIN_RGB_G = 26
+PIN_RGB_B = 27
+
+PIN_I2C_SDA = 21
+PIN_I2C_SCL = 22
+
+# 키트 예약 (v1 자동화 범위 외)
+PIN_DHT11 = 14
+PIN_CDS = 36

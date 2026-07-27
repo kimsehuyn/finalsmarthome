@@ -1,0 +1,31 @@
+# Dependencies & build
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Python / MicroPython
+__pycache__/
+*.py[cod]
+.mpy
+.venv/
+venv/
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+credentials.json
+*.pem
+
+# Editor / OS
+.cursor/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# Misc
+*.sw?
+.cache/

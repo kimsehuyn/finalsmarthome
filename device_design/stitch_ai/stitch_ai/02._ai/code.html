@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+
+<html class="light" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .pixel-aura {
+            filter: drop-shadow(0 0 20px rgba(103, 217, 201, 0.4));
+            animation: pulse-glow 3s infinite ease-in-out;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { filter: drop-shadow(0 0 15px rgba(103, 217, 201, 0.3)); transform: translateY(0); }
+            50% { filter: drop-shadow(0 0 30px rgba(103, 217, 201, 0.6)); transform: translateY(-8px); }
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-lowest": "#ffffff",
+                      "primary-container": "#1a237e",
+                      "on-error": "#ffffff",
+                      "on-surface-variant": "#454652",
+                      "surface": "#f8f9fa",
+                      "primary": "#000666",
+                      "on-surface": "#191c1d",
+                      "surface-tint": "#4c56af",
+                      "primary-fixed-dim": "#bdc2ff",
+                      "on-background": "#191c1d",
+                      "surface-container-low": "#f3f4f5",
+                      "surface-variant": "#e1e3e4",
+                      "on-error-container": "#93000a",
+                      "secondary-fixed": "#85f6e5",
+                      "tertiary-container": "#360094",
+                      "primary-fixed": "#e0e0ff",
+                      "on-primary-fixed-variant": "#343d96",
+                      "tertiary-fixed-dim": "#cdbdff",
+                      "on-tertiary-container": "#a084ff",
+                      "error-container": "#ffdad6",
+                      "on-primary-fixed": "#000767",
+                      "tertiary": "#1f005d",
+                      "surface-bright": "#f8f9fa",
+                      "secondary": "#006a60",
+                      "background": "#f8f9fa",
+                      "on-primary": "#ffffff",
+                      "on-tertiary-fixed-variant": "#4f00d0",
+                      "surface-container-high": "#e7e8e9",
+                      "surface-container-highest": "#e1e3e4",
+                      "tertiary-fixed": "#e8deff",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-container": "#8690ee",
+                      "inverse-on-surface": "#f0f1f2",
+                      "inverse-primary": "#bdc2ff",
+                      "on-secondary-container": "#007166",
+                      "on-tertiary-fixed": "#20005f",
+                      "surface-container": "#edeeef",
+                      "outline": "#767683",
+                      "on-secondary": "#ffffff",
+                      "secondary-container": "#85f6e5",
+                      "error": "#ba1a1a",
+                      "on-secondary-fixed": "#00201c",
+                      "surface-dim": "#d9dadb",
+                      "secondary-fixed-dim": "#67d9c9",
+                      "outline-variant": "#c6c5d4",
+                      "on-secondary-fixed-variant": "#005048",
+                      "inverse-surface": "#2e3132"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "8px",
+                      "section-gap": "24px",
+                      "card-padding": "20px",
+                      "margin-tablet": "32px",
+                      "margin-mobile": "16px",
+                      "inline-gap": "12px"
+              },
+              "fontFamily": {
+                      "body-md": ["Plus Jakarta Sans"],
+                      "button-text": ["Plus Jakarta Sans"],
+                      "body-lg": ["Plus Jakarta Sans"],
+                      "headline-lg-mobile": ["Plus Jakarta Sans"],
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "headline-lg": ["Plus Jakarta Sans"],
+                      "label-pixel": ["JetBrains Mono"]
+              },
+              "fontSize": {
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "button-text": ["16px", {"lineHeight": "20px", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "headline-md": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                      "label-pixel": ["12px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-surface font-body-md text-on-surface overflow-x-hidden pb-32">
+<!-- Top Navigation -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile h-16 bg-surface/85 backdrop-blur-xl shadow-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">home</span>
+<h1 class="text-headline-md font-headline-md font-bold text-primary">우리집 AI</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined text-on-surface-variant hover:opacity-80 transition-opacity cursor-pointer">notifications</span>
+<span class="absolute top-0 right-0 w-2.5 h-2.5 bg-secondary rounded-full border-2 border-surface"></span>
+</div>
+</div>
+</header>
+<main class="pt-16">
+<!-- Hero AI Section (Top 40%) -->
+<section class="relative h-[40vh] min-h-[320px] flex flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-primary-container to-primary px-margin-mobile">
+<!-- Animated Background Glow -->
+<div class="absolute inset-0 opacity-30">
+<div class="absolute top-1/4 left-1/4 w-64 h-64 bg-secondary rounded-full blur-[100px] animate-pulse"></div>
+<div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-tertiary-container rounded-full blur-[120px] animate-pulse" style="animation-delay: 1s;"></div>
+</div>
+<div class="relative z-10 flex flex-col items-center text-center">
+<img alt="AI Character" class="pixel-aura w-48 h-48 object-contain mb-6" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDui_SVdMDx-M9ntBBDC4vdJMnmaACj8PH8lQ58udKRxyI1H7-rGR6IMFrxczkSppCVMScxXtNBKYfSr_w5Q6gnxSAp9jbCmCYQjQhQZaGnQVLpAaR9yNKxZNrpY8bRX79a4pcYbu1CLPwoP-EUw_unfPC5Wd0NBulr9LvFs6d-pP_3jmX7N3IYZpkplA87iunp_pw0qi6giErey-VBxRF8i9FIibgX91NcRqYFZPibUIkJsA-jZnGbELt04d3oVb_GXxA"/>
+<div class="glass-card px-6 py-4 rounded-xl max-w-sm">
+<p class="text-primary font-bold text-body-lg">
+                        모든 장치가 정상이에요. 자동문은 닫혀 있고 창문은 열려 있어요.
+                    </p>
+</div>
+</div>
+</section>
+<!-- Quick Questions -->
+<section class="px-margin-mobile -mt-6 relative z-20">
+<div class="flex gap-3 overflow-x-auto hide-scrollbar pb-4">
+<button class="shrink-0 bg-surface-container-lowest shadow-sm border border-outline-variant/30 px-4 py-3 rounded-full text-body-md font-medium text-on-surface hover:bg-secondary-container transition-colors">
+                    지금 집 상태 알려줘
+                </button>
+<button class="shrink-0 bg-surface-container-lowest shadow-sm border border-outline-variant/30 px-4 py-3 rounded-full text-body-md font-medium text-on-surface hover:bg-secondary-container transition-colors">
+                    문이 잠겨 있어?
+                </button>
+<button class="shrink-0 bg-surface-container-lowest shadow-sm border border-outline-variant/30 px-4 py-3 rounded-full text-body-md font-medium text-on-surface hover:bg-secondary-container transition-colors">
+                    비가 오고 있어?
+                </button>
+<button class="shrink-0 bg-surface-container-lowest shadow-sm border border-outline-variant/30 px-4 py-3 rounded-full text-body-md font-medium text-on-surface hover:bg-secondary-container transition-colors">
+                    택배가 왔어?
+                </button>
+</div>
+</section>
+<!-- Bento Layout for Content -->
+<div class="px-margin-mobile grid grid-cols-1 md:grid-cols-2 gap-section-gap mt-4">
+<!-- AI Recommendation Card -->
+<div class="bg-gradient-to-br from-primary-container to-primary rounded-[24px] p-card-padding text-white shadow-lg flex flex-col justify-between h-full">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 bg-on-tertiary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<div>
+<span class="text-label-pixel font-label-pixel text-primary-fixed-dim uppercase tracking-widest">Recommendation</span>
+<h3 class="text-headline-md font-headline-md">외출하기 전에 창문을 닫을까요?</h3>
+</div>
+</div>
+<div class="flex gap-3 mt-auto">
+<button class="flex-1 bg-secondary text-white py-3 rounded-xl font-button-text hover:opacity-90 active:scale-95 transition-all">
+                        창문 닫기
+                    </button>
+<button class="flex-1 bg-white/20 text-white py-3 rounded-xl font-button-text hover:bg-white/30 active:scale-95 transition-all">
+                        괜찮아요
+                    </button>
+</div>
+</div>
+<!-- Status Summary List -->
+<div class="bg-surface-container-low rounded-[24px] p-card-padding">
+<h3 class="text-headline-md font-headline-md mb-4 text-primary">현재 상태 요약</h3>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-4 bg-surface rounded-2xl shadow-sm">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-highest rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">door_front</span>
+</div>
+<span class="font-body-lg font-bold">현관문</span>
+</div>
+<span class="text-on-surface-variant font-medium">닫힘</span>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface rounded-2xl shadow-sm">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-secondary-container rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">window</span>
+</div>
+<span class="font-body-lg font-bold">창문</span>
+</div>
+<span class="text-secondary font-bold">열림</span>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface rounded-2xl shadow-sm">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-highest rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">rainy</span>
+</div>
+<span class="font-body-lg font-bold">강수 여부</span>
+</div>
+<span class="text-on-surface-variant font-medium">없음</span>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface rounded-2xl shadow-sm">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-highest rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">package_2</span>
+</div>
+<span class="font-body-lg font-bold">택배 알림</span>
+</div>
+<span class="text-on-surface-variant font-medium">없음</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Horizontal Scroll Commands -->
+<section class="px-margin-mobile mt-section-gap mb-8">
+<h4 class="text-label-pixel font-label-pixel text-outline mb-3 uppercase">자주 쓰는 명령</h4>
+<div class="flex gap-3 overflow-x-auto hide-scrollbar">
+<button class="shrink-0 flex items-center gap-2 bg-white border border-outline-variant px-5 py-3 rounded-2xl text-body-md font-semibold text-primary shadow-sm hover:border-secondary transition-all">
+<span class="material-symbols-outlined text-[20px]">door_open</span>
+                    문 열어줘
+                </button>
+<button class="shrink-0 flex items-center gap-2 bg-white border border-outline-variant px-5 py-3 rounded-2xl text-body-md font-semibold text-primary shadow-sm hover:border-secondary transition-all">
+<span class="material-symbols-outlined text-[20px]">window_closed</span>
+                    창문 닫아줘
+                </button>
+<button class="shrink-0 flex items-center gap-2 bg-white border border-outline-variant px-5 py-3 rounded-2xl text-body-md font-semibold text-primary shadow-sm hover:border-secondary transition-all">
+<span class="material-symbols-outlined text-[20px]">lightbulb</span>
+                    조명 켜줘
+                </button>
+<button class="shrink-0 flex items-center gap-2 bg-white border border-outline-variant px-5 py-3 rounded-2xl text-body-md font-semibold text-primary shadow-sm hover:border-secondary transition-all">
+<span class="material-symbols-outlined text-[20px]">history</span>
+                    최근 기록 알려줘
+                </button>
+</div>
+</section>
+</main>
+<!-- Bottom Command Input -->
+<div class="fixed bottom-20 left-0 w-full px-margin-mobile pb-4 z-40">
+<div class="glass-card rounded-[32px] p-2 flex items-center shadow-xl border border-white/50">
+<button class="w-12 h-12 bg-secondary text-white rounded-full flex items-center justify-center shadow-lg active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">mic</span>
+</button>
+<input class="flex-1 bg-transparent border-none focus:ring-0 px-4 text-on-surface font-body-md placeholder:text-outline" placeholder="AI 비서에게 명령해 보세요" type="text"/>
+<button class="w-10 h-10 text-primary hover:bg-primary-fixed rounded-full flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-end px-2 pb-2 h-20 bg-surface/85 backdrop-blur-xl rounded-t-xl shadow-[0_-4px_12px_rgba(26,35,126,0.1)]">
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:text-secondary transition-colors" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-label-pixel font-label-pixel">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:text-secondary transition-colors" href="#">
+<span class="material-symbols-outlined">devices</span>
+<span class="text-label-pixel font-label-pixel">Devices</span>
+</a>
+<a class="bg-primary-container shadow-lg rounded-full w-16 h-16 -mt-6 flex items-center justify-center border-4 border-surface transition-all scale-110 active:scale-100" href="#">
+<div class="flex flex-col items-center justify-center text-secondary font-bold">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<span class="text-[10px] font-label-pixel mt-[-2px]">AI</span>
+</div>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:text-secondary transition-colors" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="text-label-pixel font-label-pixel">History</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:text-secondary transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-label-pixel font-label-pixel">Settings</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for input glow
+        const inputField = document.querySelector('input');
+        const inputContainer = inputField.parentElement;
+        
+        inputField.addEventListener('focus', () => {
+            inputContainer.classList.add('ring-2', 'ring-secondary/50');
+        });
+        
+        inputField.addEventListener('blur', () => {
+            inputContainer.classList.remove('ring-2', 'ring-secondary/50');
+        });
+
+        // Simple scale effect for command buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.classList.add('scale-95');
+                setTimeout(() => this.classList.remove('scale-95'), 100);
+            });
+        });
+    </script>
+</body></html>
